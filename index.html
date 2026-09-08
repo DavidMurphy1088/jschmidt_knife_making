@@ -185,6 +185,17 @@
 
     .price-note strong { color: #C8D4C0; }
 
+    .order-notice {
+      background: #FFF3CD;
+      color: #664D03;
+      border: 2px solid #FFCC00;
+      padding: 18px 28px;
+      border-radius: 3px;
+      margin-bottom: 24px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
     form {
       background: var(--white);
       border: 1px solid var(--border);
@@ -354,6 +365,71 @@
       font-size: 0.93rem;
     }
 
+    .confirm-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-overlay.open { display: flex; }
+
+    .confirm-box {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 32px 36px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .confirm-box p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .confirm-actions button {
+      flex: 1;
+      border: none;
+      border-radius: 3px;
+      padding: 13px 20px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .confirm-cancel-btn {
+      background: #E5E5E5;
+      color: #333;
+    }
+
+    .confirm-cancel-btn:hover { background: #D3D3D3; }
+
+    .confirm-confirm-btn {
+      background: var(--dark);
+      color: var(--cream);
+    }
+
+    .confirm-confirm-btn:hover { background: var(--mid); }
+
     /* CONTACT */
     #contact { background: var(--white); }
 
@@ -488,6 +564,10 @@
   <div class="section-inner">
     <h2>Order My Knives</h2>
 
+    <div class="order-notice">
+      ▶️ <strong>Please note</strong> - I have received all the orders I can fulfill this October. If you order now, your order will be fulfilled in October, 2027.
+    </div>
+
     <div class="price-note">
       <strong>No charge to order.</strong> Pay only when you have been notified that your knives are ready.<br>
       Price as of July&nbsp;2026: <strong>USD&nbsp;$70 each.</strong> All knives are 2.4&nbsp;mm thick.<br>
@@ -549,6 +629,16 @@
       <button type="button" class="submit-btn" id="submitBtn" onclick="submitOrder()">Submit Your Order</button>
 
     </form>
+
+    <div id="confirmOverlay" class="confirm-overlay">
+      <div class="confirm-box">
+        <p>Your order will be fulfilled in October, 2027</p>
+        <div class="confirm-actions">
+          <button type="button" class="confirm-cancel-btn" onclick="cancelOrder()">Cancel Order</button>
+          <button type="button" class="confirm-confirm-btn" onclick="confirmOrder()">Confirm Order</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -720,6 +810,20 @@
       valMsg.style.display = 'block';
       return;
     }
+
+    document.getElementById('confirmOverlay').classList.add('open');
+  }
+
+  function cancelOrder() {
+    document.getElementById('confirmOverlay').classList.remove('open');
+  }
+
+  function confirmOrder() {
+    document.getElementById('confirmOverlay').classList.remove('open');
+
+    var ids    = getActiveKnifeIds();
+    var valMsg = document.getElementById('validationMsg');
+    var btn    = document.getElementById('submitBtn');
 
     // Build payload
     var name     = document.getElementById('fname').value.trim();
