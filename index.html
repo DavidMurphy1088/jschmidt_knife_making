@@ -496,6 +496,31 @@
       form { padding: 24px 18px; }
       .testimonial { padding: 28px 24px; }
     }
+  
+    /* ===== EXTRA KNIVES BANNER (temporary) — START ===== */
+    .extra-knives-banner {
+      background: #FFF3CD;
+      color: #3D2E02;
+      border-bottom: 3px solid var(--accent);
+      padding: 20px 24px;
+    }
+    .extra-knives-banner .ekb-inner { max-width: 900px; margin: 0 auto; }
+    .extra-knives-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+    .extra-knives-banner ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 4px 24px;
+      margin: 10px 0 12px;
+      padding: 0;
+    }
+    .extra-knives-banner li::before { content: "\2022  "; color: var(--accent); font-weight: 700; }
+    .extra-knives-banner a { color: var(--accent); font-weight: 700; }
+    /* ===== EXTRA KNIVES BANNER (temporary) — END ===== */
   </style>
 </head>
 <body>
@@ -512,6 +537,7 @@
   </ul>
 </nav>
 
+
 <!-- HERO -->
 <section id="home">
   <div class="section-inner">
@@ -520,6 +546,24 @@
     <p class="director">Director: John Schmidt</p>
   </div>
 </section>
+
+<!-- ===== EXTRA KNIVES BANNER (temporary) — START ===== -->
+<div class="extra-knives-banner">
+  <div class="ekb-inner">
+    <h3>&#128298; Extra knives available now &mdash; ready to ship</h3>
+    <p>A limited number of extra knives are available immediately, at <strong>USD&nbsp;$70 each plus shipping and insurance</strong>. <strong>Orders must be placed by December&nbsp;21.</strong></p>
+    <ul>
+      <li>15&nbsp;mm &middot; Double Bevel &middot; Straight (1 left)</li>
+      <li>12&nbsp;mm &middot; Double Bevel &middot; Curved (4 left)</li>
+      <li>12&nbsp;mm &middot; LH &middot; Curved (2 left)</li>
+      <li>9&nbsp;mm &middot; LH &middot; Straight (2 left)</li>
+      <li>9&nbsp;mm &middot; Double Bevel &middot; Curved (2 left)</li>
+      <li>6&nbsp;mm &middot; Double Bevel &middot; Curved (2 left)</li>
+    </ul>
+    <p>Orders will be filled while supply lasts. To order, email John at <a href="mailto:jpschmidt44@gmail.com?subject=Extra%20knife%20available%20now">jpschmidt44@gmail.com</a> with the knife you'd like. You will receive a PayPal invoice for payment.</p>
+  </div>
+</div>
+<!-- ===== EXTRA KNIVES BANNER (temporary) — END ===== -->
 
 <!-- ABOUT -->
 <section id="about">
